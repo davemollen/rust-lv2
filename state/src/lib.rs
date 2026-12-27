@@ -179,7 +179,7 @@ mod test {
         );
         assert_eq!(
             Err(StateErr::Unknown),
-            StateErr::from(std::i32::MAX as sys::LV2_State_Status)
+            StateErr::from(i32::MAX as sys::LV2_State_Status)
         );
 
         assert_eq!(

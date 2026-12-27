@@ -1,10 +1,15 @@
 use std::{fs, path::Path};
 
-fn create_new_libmodla_header_without_pragmas(lib_path: &str) {
+fn create_new_header_file_without_pragmas(
+    lib_path: &str,
+    input_file_path: &str,
+    output_file_path: &str,
+) {
     let include_dir = Path::new(lib_path);
-    let input_header = include_dir.join("libmodla.h");
-    let output_header = include_dir.join("libmodla-clean.h");
-    let content = fs::read_to_string(&input_header).expect("Failed to read libmodla.h");
+    let input_header = include_dir.join(input_file_path);
+    let output_header = include_dir.join(output_file_path);
+    let content = fs::read_to_string(&input_header)
+        .expect(format!("Failed to read {}", input_file_path).as_str());
 
     // Remove the visibility pragmas
     let cleaned = content
@@ -18,11 +23,20 @@ fn create_new_libmodla_header_without_pragmas(lib_path: &str) {
         .join("\n");
 
     // Write the output header
-    fs::write(&output_header, cleaned).expect("Failed to write libmodla-clean.h");
+    fs::write(&output_header, cleaned)
+        .expect(format!("Failed to write {}", output_file_path).as_str());
 }
 
 fn main() {
     let manifest_dir = env!("CARGO_MANIFEST_DIR");
-    let mod_license_lib_path = format!("{}/../lv2/mod-license", manifest_dir);
-    create_new_libmodla_header_without_pragmas(&mod_license_lib_path);
+    create_new_header_file_without_pragmas(
+        &format!("{}/../lv2/mod-license", manifest_dir),
+        "libmodla.h",
+        "libmodla-clean.h",
+    );
+    create_new_header_file_without_pragmas(
+        &format!("{}/../lv2/darkglass-license", manifest_dir),
+        "libnickel.h",
+        "libnickel-clean.h",
+    );
 }

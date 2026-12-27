@@ -221,7 +221,7 @@ mod tests {
         let retrieved_feature_b: FeatureB = features_cache
             .retrieve_feature(ThreadingClass::Other)
             .unwrap();
-        assert!(retrieved_feature_b.number - *(setting.data_b) < std::f32::EPSILON);
+        assert!(retrieved_feature_b.number - *(setting.data_b) < f32::EPSILON);
     }
 
     #[test]

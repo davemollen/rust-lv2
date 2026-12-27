@@ -3,3 +3,4 @@
 Cargo.lock
 .vscode
 sys/lv2/mod-license/libmodla-clean.h
+sys/lv2/darkglass-license/libnickel-clean.h
